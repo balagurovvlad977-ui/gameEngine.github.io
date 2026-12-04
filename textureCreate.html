@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Сайт для закрузки текстур</title>
+<style>
+
+</style>
+</head>
+<body>
+	<canvas id="createImageData"></canvas>
+	<br>
+	<hr>
+	<input type="file" id="image" accept="image/*">
+	<br>
+	<hr>
+	<button onclick="getImage()">Получить DATA фотографии</button>
+<script>
+const canvas = document.getElementById('createImageData');
+const ctx = canvas.getContext('2d');
+const fileInput = document.getElementById('image');
+
+function getImage()
+{
+	const file = fileInput.files[0];
+	if(!file)return;
+	const image = new Image();
+	const url = URL.createObjectURL(file);
+	image.onload = () => {
+		const width = image.width;
+		const height = image.height;
+		canvas.width = width;
+		canvas.height = height;
+		ctx.drawImage(image,0,0,width,height);
+		URL.revokeObjectURL(file);
+		navigator.clipboard.writeText(width + "," + height + "," + ctx.getImageData(0,0,width,height).data);
+		alert("Скопированно !!!");
+	};
+	image.src = url;
+}
+</script>
+</body>
+</html>
